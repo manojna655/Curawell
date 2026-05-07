@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary: #4a6741; /* Sage Green */
+    --primary-light: #f4f7f2;
+    --accent: #d4a373; /* Warm Sand */
+    --bg-cream: #faf9f6;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --radius: 40px;
+    --shadow: 0 20px 40px rgba(74, 103, 65, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Header */
+header {
+    padding: 40px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 16px;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: 0.3s;
+}
+
+nav ul li a:hover::after { width: 100%; }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 100px;
+    background: #fdfcf9;
+}
+
+.hero-text {
+    padding-right: 60px;
+}
+
+.hero h1 {
+    font-size: 84px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+.hero-image {
+    height: 80vh;
+    border-radius: var(--radius);
+    background: url('healing_bg.png') no-repeat center center/cover;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.cta-btn {
+    background: var(--primary);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.cta-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(74, 103, 65, 0.2);
+}
+
+/* Organic Sections */
+.section {
+    padding: 150px 100px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title h2 {
+    font-size: 56px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.organic-card {
+    background: white;
+    padding: 60px 40px;
+    border-radius: var(--radius);
+    transition: 0.4s;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+}
+
+.organic-card:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    transform: translateY(-15px);
+}
+
+.organic-card i {
+    font-size: 50px;
+    color: var(--accent);
+    margin-bottom: 30px;
+}
+
+.organic-card h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.organic-card p {
+    color: var(--text-light);
+}
+
+/* About Section */
+.about-wrap {
+    background: var(--primary-light);
+    border-radius: 100px;
+    padding: 100px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text h2 { font-size: 48px; margin-bottom: 30px; color: var(--primary); }
+
+/* Team Section */
+.team-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 100px;
+}
+
+.member {
+    text-align: center;
+}
+
+.member img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    border: 15px solid white;
+    box-shadow: var(--shadow);
+    object-fit: cover;
+}
+
+.member h3 { font-size: 24px; color: var(--primary); }
+
+/* Footer */
+footer {
+    padding: 100px;
+    text-align: center;
+    background: #2d3436;
+    color: white;
+}
+
+footer .logo { color: white; margin-bottom: 30px; }
+.social { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
+.social a { color: white; font-size: 24px; }
+
+/* Utilities */
+.reveal { opacity: 0; transform: translateY(30px); transition: 1s; }
+.reveal.active { opacity: 1; transform: translateY(0); }
